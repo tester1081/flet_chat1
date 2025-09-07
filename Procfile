@@ -1,0 +1,1 @@
+web: fet run main.py --web --port=$PORT
