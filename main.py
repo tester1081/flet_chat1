@@ -53,7 +53,7 @@ def main(page: ft.Page):
                                             color=Colors.WHITE,
                                         ),
                                         ft.Image(
-                                            src="apim/IMG_20250905_114423.jpg",
+                                            src="IMG_20250905_114423.jpg",
                                             width=300,
                                             height=100,
                                         ),
@@ -83,7 +83,7 @@ def main(page: ft.Page):
                     menu_icon,
                     ft.Text("ChatGPT", size=15, color=Colors.WHITE),
                     ft.Container(expand=1),
-                    ft.Image(src="apim/pen.png", width=19, height=19),
+                    ft.Image(src="pen.png", width=19, height=19),
                     ft.PopupMenuButton(
                         icon=ft.Icons.MORE_VERT,
                         icon_color=Colors.WHITE,
@@ -132,7 +132,7 @@ def main(page: ft.Page):
                 bgcolor=Colors.WHITE24,
                 border_radius=20,
                 alignment=ft.alignment.center,
-                content=ft.Image(src="apim/image-gallery.png", width=20, height=20, color=Colors.WHITE),
+                content=ft.Image(src="image-gallery.png", width=20, height=20, color=Colors.WHITE),
                 margin=ft.margin.only(right=5),
             )
 
@@ -297,8 +297,10 @@ def main(page: ft.Page):
     page.on_view_pop = view_pop
 
     page.go(page.route)
+    
 ft.app(
     target=main,
     view=ft.AppView.WEB_BROWSER,
+    assets_dir="assets",
     port=int(__import__("os").environ.get("PORT", 8080))
 )
