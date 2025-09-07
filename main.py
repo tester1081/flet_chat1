@@ -1,5 +1,23 @@
+import os
+import base64
+import mimetypes
 import flet as ft
 from flet import Colors, Icons
+
+# Helper: return a src string for ft.Image.
+# - If assets/<name> exists, return a data:image/...;base64,... URI (guaranteed to load).
+# - Otherwise return just the filename (works if Flet serves static assets).
+def asset_src(name):
+    path = os.path.join("assets", name)
+    # Debug log (check Render logs)
+    print(f"Looking for asset: {path}  exists={os.path.exists(path)}")
+    if os.path.exists(path):
+        mime = mimetypes.guess_type(path)[0] or "application/octet-stream"
+        with open(path, "rb") as f:
+            b = base64.b64encode(f.read()).decode("ascii")
+        return f"data:{mime};base64,{b}"
+    # fallback: plain filename
+    return name
 
 def main(page: ft.Page):
     page.title = "ChatGPT"
@@ -36,6 +54,8 @@ def main(page: ft.Page):
                     )
                 )
             else:
+                # Use asset_src to guarantee load
+                img_src = asset_src("IMG_20250905_114423.jpg")
                 chats.append(
                     ft.Row(
                         controls=[
@@ -53,7 +73,7 @@ def main(page: ft.Page):
                                             color=Colors.WHITE,
                                         ),
                                         ft.Image(
-                                            src="IMG_20250905_114423.jpg",
+                                            src=img_src,
                                             width=300,
                                             height=100,
                                         ),
@@ -83,7 +103,7 @@ def main(page: ft.Page):
                     menu_icon,
                     ft.Text("ChatGPT", size=15, color=Colors.WHITE),
                     ft.Container(expand=1),
-                    ft.Image(src="pen.png", width=19, height=19),
+                    ft.Image(src=asset_src("pen.png"), width=19, height=19),
                     ft.PopupMenuButton(
                         icon=ft.Icons.MORE_VERT,
                         icon_color=Colors.WHITE,
@@ -132,7 +152,7 @@ def main(page: ft.Page):
                 bgcolor=Colors.WHITE24,
                 border_radius=20,
                 alignment=ft.alignment.center,
-                content=ft.Image(src="image-gallery.png", width=20, height=20, color=Colors.WHITE),
+                content=ft.Image(src=asset_src("image-gallery.png"), width=20, height=20),
                 margin=ft.margin.only(right=5),
             )
 
@@ -297,7 +317,8 @@ def main(page: ft.Page):
     page.on_view_pop = view_pop
 
     page.go(page.route)
-    
+
+# START APP - keep assets_dir AND the fallback embedding
 ft.app(
     target=main,
     view=ft.AppView.WEB_BROWSER,
